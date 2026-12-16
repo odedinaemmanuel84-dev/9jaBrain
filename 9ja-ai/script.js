@@ -1325,3 +1325,33 @@ function showFeedbackToast(message) {
 }
 
 init();
+
+// FLOATING SCROLL TO BOTTOM
+const chatContent = document.querySelector(".chat-content");
+const scrollBtn = document.getElementById("scrollToBottomBtn");
+
+if (chatContent && scrollBtn) {
+
+    chatContent.addEventListener("scroll", () => {
+
+        const distanceFromBottom =
+            chatContent.scrollHeight -
+            chatContent.scrollTop -
+            chatContent.clientHeight;
+
+        if (distanceFromBottom > 150) {
+            scrollBtn.classList.add("show");
+        } else {
+            scrollBtn.classList.remove("show");
+        }
+    });
+
+    scrollBtn.addEventListener("click", () => {
+
+        chatContent.scrollTo({
+            top: chatContent.scrollHeight,
+            behavior: "smooth"
+        });
+
+    });
+}
