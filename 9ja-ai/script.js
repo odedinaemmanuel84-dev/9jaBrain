@@ -638,6 +638,14 @@ if (window.MathJax && window.MathJax.typesetPromise) {
     }
 }
 
+// Enable code-copy buttons
+attachCodeCopyButtons(aiBubble);
+
+    // Highlight programming code
+if (window.Prism) {
+    Prism.highlightAllUnder(aiBubble);
+}
+        
 // Preserve your existing syntax highlighting
 if (window.Prism) {
     Prism.highlightAllUnder(aiBubble);
