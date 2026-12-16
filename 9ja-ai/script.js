@@ -939,8 +939,6 @@ function appendBubble(role, contentHTML, msgId) {
     ui.display.scrollTop = ui.display.scrollHeight;
     }
 
-// 👇 Put it here (outside appendBubble)
-
 function addAiActions(aiId) {
 
     const wrapper = document.getElementById(aiId);
@@ -949,34 +947,54 @@ function addAiActions(aiId) {
 
     const messageWrapper = wrapper.querySelector(".ai-message-wrapper");
 
+    if (!messageWrapper) return;
+
+    // Prevent duplicate action toolbars
+    if (messageWrapper.querySelector(".message-actions")) return;
+
     const actions = document.createElement("div");
 
     actions.className = "message-actions";
 
     actions.innerHTML = `
-        <button class="msg-action-btn"
+        <button type="button"
+            class="msg-action-btn"
+            title="Copy response"
+            aria-label="Copy response"
             onclick="copyAiMessage(this)">
             <i class="far fa-copy"></i>
         </button>
 
-        <button class="msg-action-btn"
-            onclick="shareMessage(this)">
-            <i class="fas fa-share"></i>
-        </button>
-
-        <button class="msg-action-btn"
-         onclick="regenerateResponse()">
-           <i class="fas fa-rotate-right"></i>
-        </button>
-
-        <button class="msg-action-btn like-btn"
+        <button type="button"
+            class="msg-action-btn like-btn"
+            title="Good response"
+            aria-label="Good response"
             onclick="sendFeedback(this,'like')">
             <i class="far fa-thumbs-up"></i>
         </button>
 
-        <button class="msg-action-btn dislike-btn"
+        <button type="button"
+            class="msg-action-btn dislike-btn"
+            title="Bad response"
+            aria-label="Bad response"
             onclick="sendFeedback(this,'dislike')">
             <i class="far fa-thumbs-down"></i>
+        </button>
+
+        <button type="button"
+            class="msg-action-btn"
+            title="Share response"
+            aria-label="Share response"
+            onclick="shareMessage(this)">
+            <i class="fas fa-share"></i>
+        </button>
+
+        <button type="button"
+            class="msg-action-btn"
+            title="Regenerate response"
+            aria-label="Regenerate response"
+            onclick="regenerateResponse()">
+            <i class="fas fa-rotate-right"></i>
         </button>
     `;
 
