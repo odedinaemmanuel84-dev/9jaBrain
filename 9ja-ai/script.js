@@ -1326,9 +1326,12 @@ function showFeedbackToast(message) {
 
 init();
 
-// FLOATING SCROLL TO BOTTOM
+// FLOATING SCROLL TO BOTTOM - CHATGPT STYLE
+
 const chatContent = document.querySelector(".chat-content");
 const scrollBtn = document.getElementById("scrollToBottomBtn");
+
+let hideScrollBtnTimer;
 
 if (chatContent && scrollBtn) {
 
@@ -1340,13 +1343,32 @@ if (chatContent && scrollBtn) {
             chatContent.clientHeight;
 
         if (distanceFromBottom > 150) {
+
+            // Show button
             scrollBtn.classList.add("show");
+
+            // Reset previous timer
+            clearTimeout(hideScrollBtnTimer);
+
+            // Fade out after 3 seconds
+            hideScrollBtnTimer = setTimeout(() => {
+                scrollBtn.classList.remove("show");
+            }, 3000);
+
         } else {
+
+            // Hide when already at the bottom
+            clearTimeout(hideScrollBtnTimer);
             scrollBtn.classList.remove("show");
+
         }
+
     });
 
+    // Scroll to latest message when clicked
     scrollBtn.addEventListener("click", () => {
+
+        clearTimeout(hideScrollBtnTimer);
 
         chatContent.scrollTo({
             top: chatContent.scrollHeight,
@@ -1354,4 +1376,5 @@ if (chatContent && scrollBtn) {
         });
 
     });
+
 }
