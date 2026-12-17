@@ -1423,3 +1423,79 @@ line-height: 1.7 !important;
   transform: translateX(-50%) translateY(0);
   pointer-events: auto;
 }
+
+/* NATURAL CHATGPT-STYLE AI RESPONSES */
+
+.ai-message-wrapper {
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+}
+
+/* Paragraphs */
+.ai-message-wrapper p {
+    margin: 0 0 14px;
+    line-height: 1.75;
+}
+
+/* Headings */
+.ai-message-wrapper h1,
+.ai-message-wrapper h2,
+.ai-message-wrapper h3,
+.ai-message-wrapper h4 {
+    margin: 22px 0 10px;
+    line-height: 1.4;
+    font-weight: 650;
+}
+
+/* Lists */
+.ai-message-wrapper ul,
+.ai-message-wrapper ol {
+    padding-left: 24px;
+    margin: 8px 0 16px;
+}
+
+.ai-message-wrapper li {
+    padding-left: 2px;
+    margin-bottom: 6px;
+    line-height: 1.7;
+}
+
+/* Bold text */
+.ai-message-wrapper strong {
+    font-weight: 700;
+}
+
+/* Remove horizontal separators */
+.ai-message-wrapper hr {
+    display: none;
+}
+
+/* Blockquotes */
+.ai-message-wrapper blockquote {
+    margin: 14px 0;
+    padding-left: 14px;
+    border-left: 3px solid #555;
+    color: #c5c5c5;
+}
+
+/* Inline code */
+.ai-message-wrapper :not(pre) > code {
+    background: #292929;
+    padding: 2px 5px;
+    border-radius: 5px;
+    font-size: 0.9em;
+}
+
+/* Code blocks */
+.ai-message-wrapper pre {
+    max-width: 100%;
+    overflow-x: auto;
+    border-radius: 12px;
+}
+
+/* Links */
+.ai-message-wrapper a {
+    color: #65b9ff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
