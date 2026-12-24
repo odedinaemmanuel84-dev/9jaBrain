@@ -1424,17 +1424,19 @@ line-height: 1.7 !important;
   pointer-events: auto;
 }
 
-/* NATURAL CHATGPT-STYLE AI RESPONSES */
+
+/* NATURAL CHATGPT-STYLE RESPONSE SPACING */
 
 .ai-message-wrapper {
-    line-height: 1.75;
+    line-height: 1.7;
     overflow-wrap: anywhere;
 }
 
-/* Paragraphs */
+/* Paragraph spacing */
 .ai-message-wrapper p {
-    margin: 0 0 14px;
-    line-height: 1.75;
+    margin-top: 0;
+    margin-bottom: 18px;
+    line-height: 1.7;
 }
 
 /* Headings */
@@ -1442,22 +1444,35 @@ line-height: 1.7 !important;
 .ai-message-wrapper h2,
 .ai-message-wrapper h3,
 .ai-message-wrapper h4 {
-    margin: 22px 0 10px;
     line-height: 1.4;
-    font-weight: 650;
+    margin-top: 26px;
+    margin-bottom: 12px;
+    font-weight: 700;
+}
+
+/* First heading should not have excessive top space */
+.ai-message-wrapper > h1:first-child,
+.ai-message-wrapper > h2:first-child,
+.ai-message-wrapper > h3:first-child {
+    margin-top: 0;
 }
 
 /* Lists */
 .ai-message-wrapper ul,
 .ai-message-wrapper ol {
-    padding-left: 24px;
-    margin: 8px 0 16px;
+    margin-top: 4px;
+    margin-bottom: 18px;
+    padding-left: 26px;
 }
 
 .ai-message-wrapper li {
+    margin-bottom: 8px;
     padding-left: 2px;
-    margin-bottom: 6px;
     line-height: 1.7;
+}
+
+.ai-message-wrapper li p {
+    margin-bottom: 6px;
 }
 
 /* Bold text */
@@ -1465,37 +1480,29 @@ line-height: 1.7 !important;
     font-weight: 700;
 }
 
-/* Remove horizontal separators */
+/* Blockquotes */
+.ai-message-wrapper blockquote {
+    margin: 18px 0;
+    padding-left: 14px;
+    border-left: 3px solid #555;
+    color: #cccccc;
+}
+
+/* No unnecessary horizontal lines */
 .ai-message-wrapper hr {
     display: none;
 }
 
-/* Blockquotes */
-.ai-message-wrapper blockquote {
-    margin: 14px 0;
-    padding-left: 14px;
-    border-left: 3px solid #555;
-    color: #c5c5c5;
-}
-
-/* Inline code */
-.ai-message-wrapper :not(pre) > code {
-    background: #292929;
-    padding: 2px 5px;
-    border-radius: 5px;
-    font-size: 0.9em;
-}
-
-/* Code blocks */
+/* Code */
 .ai-message-wrapper pre {
+    margin: 16px 0;
     max-width: 100%;
     overflow-x: auto;
     border-radius: 12px;
 }
 
-/* Links */
-.ai-message-wrapper a {
-    color: #65b9ff;
-    text-decoration: underline;
-    text-underline-offset: 3px;
+.ai-message-wrapper :not(pre) > code {
+    background: #292929;
+    padding: 2px 5px;
+    border-radius: 5px;
 }
