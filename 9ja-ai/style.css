@@ -1578,3 +1578,44 @@ line-height: 1.7 !important;
         padding-left: 23px;
     }
 }
+
+/* PREMIUM RESPONSIVE MARKDOWN TABLES */
+
+.ai-message-wrapper {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.ai-message-wrapper table {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    border-collapse: collapse;
+    table-layout: auto;
+    margin: 18px 0;
+}
+
+.ai-message-wrapper th,
+.ai-message-wrapper td {
+    min-width: 140px;
+    max-width: 260px;
+    padding: 12px;
+    text-align: left;
+    vertical-align: top;
+    line-height: 1.6;
+    white-space: normal;
+    overflow-wrap: break-word;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+
+.ai-message-wrapper th {
+    font-weight: 700;
+    background: rgba(255,255,255,0.06);
+}
+
+.ai-message-wrapper tr:last-child td {
+    border-bottom: none;
+}
