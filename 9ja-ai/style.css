@@ -1425,84 +1425,156 @@ line-height: 1.7 !important;
 }
 
 
-/* NATURAL CHATGPT-STYLE RESPONSE SPACING */
+
+/* PREMIUM CHATGPT-STYLE RESPONSE FORMATTING */
 
 .ai-message-wrapper {
-    line-height: 1.7;
+    line-height: 1.75;
+    font-size: 16px;
     overflow-wrap: anywhere;
+    word-wrap: break-word;
+    color: inherit;
 }
 
-/* Paragraph spacing */
+/* PARAGRAPHS */
 .ai-message-wrapper p {
-    margin-top: 0;
-    margin-bottom: 18px;
-    line-height: 1.7;
+    margin: 0 0 18px;
+    line-height: 1.75;
 }
 
-/* Headings */
+.ai-message-wrapper p:last-child {
+    margin-bottom: 0;
+}
+
+/* HEADINGS */
 .ai-message-wrapper h1,
 .ai-message-wrapper h2,
 .ai-message-wrapper h3,
 .ai-message-wrapper h4 {
-    line-height: 1.4;
-    margin-top: 26px;
-    margin-bottom: 12px;
     font-weight: 700;
+    line-height: 1.4;
+    margin: 26px 0 12px;
 }
 
-/* First heading should not have excessive top space */
-.ai-message-wrapper > h1:first-child,
-.ai-message-wrapper > h2:first-child,
-.ai-message-wrapper > h3:first-child {
+.ai-message-wrapper h1 { font-size: 1.5em; }
+.ai-message-wrapper h2 { font-size: 1.3em; }
+.ai-message-wrapper h3 { font-size: 1.15em; }
+.ai-message-wrapper h4 { font-size: 1.05em; }
+
+.ai-message-wrapper h1:first-child,
+.ai-message-wrapper h2:first-child,
+.ai-message-wrapper h3:first-child {
     margin-top: 0;
 }
 
-/* Lists */
+/* LISTS */
 .ai-message-wrapper ul,
 .ai-message-wrapper ol {
-    margin-top: 4px;
-    margin-bottom: 18px;
-    padding-left: 26px;
+    margin: 8px 0 20px;
+    padding-left: 25px;
 }
 
 .ai-message-wrapper li {
-    margin-bottom: 8px;
+    margin-bottom: 9px;
     padding-left: 2px;
-    line-height: 1.7;
+    line-height: 1.75;
+}
+
+.ai-message-wrapper li:last-child {
+    margin-bottom: 0;
 }
 
 .ai-message-wrapper li p {
+    margin: 0 0 8px;
+}
+
+/* NESTED LISTS */
+.ai-message-wrapper ul ul,
+.ai-message-wrapper ol ol,
+.ai-message-wrapper ul ol,
+.ai-message-wrapper ol ul {
+    margin-top: 6px;
     margin-bottom: 6px;
 }
 
-/* Bold text */
+/* BOLD AND ITALICS */
 .ai-message-wrapper strong {
     font-weight: 700;
 }
 
-/* Blockquotes */
+.ai-message-wrapper em {
+    font-style: italic;
+}
+
+/* BLOCKQUOTES */
 .ai-message-wrapper blockquote {
-    margin: 18px 0;
-    padding-left: 14px;
-    border-left: 3px solid #555;
+    margin: 20px 0;
+    padding: 4px 0 4px 16px;
+    border-left: 3px solid #666;
     color: #cccccc;
 }
 
-/* No unnecessary horizontal lines */
+.ai-message-wrapper blockquote p {
+    margin-bottom: 8px;
+}
+
+/* REMOVE UNNECESSARY HORIZONTAL LINES */
 .ai-message-wrapper hr {
     display: none;
 }
 
-/* Code */
+/* INLINE CODE */
+.ai-message-wrapper :not(pre) > code {
+    background: rgba(255,255,255,0.10);
+    padding: 3px 6px;
+    border-radius: 5px;
+    font-size: 0.88em;
+}
+
+/* CODE BLOCKS */
 .ai-message-wrapper pre {
-    margin: 16px 0;
+    margin: 18px 0;
     max-width: 100%;
     overflow-x: auto;
     border-radius: 12px;
+    line-height: 1.6;
 }
 
-.ai-message-wrapper :not(pre) > code {
-    background: #292929;
-    padding: 2px 5px;
-    border-radius: 5px;
+/* IMAGES */
+.ai-message-wrapper img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+    margin: 12px 0;
+}
+
+/* LINKS */
+.ai-message-wrapper a {
+    color: #6cb6ff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* MOBILE OPTIMISATION */
+@media (max-width: 600px) {
+    .ai-message-wrapper {
+        font-size: 16px;
+        line-height: 1.75;
+    }
+
+    .ai-message-wrapper p {
+        margin-bottom: 17px;
+    }
+
+    .ai-message-wrapper h1,
+    .ai-message-wrapper h2,
+    .ai-message-wrapper h3 {
+        margin-top: 23px;
+        margin-bottom: 11px;
+    }
+
+    .ai-message-wrapper ul,
+    .ai-message-wrapper ol {
+        padding-left: 23px;
+    }
 }
