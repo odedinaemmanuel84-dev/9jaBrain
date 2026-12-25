@@ -557,16 +557,18 @@ response = await fetch(`${BACKEND_URL}/api/analyze-image`, {
     );
         }
 
-    const reader = response.body.getReader();
-
+  
+const reader = response.body.getReader();
 const decoder = new TextDecoder();
 
 let aiReply = "";
+let sseBuffer = "";
+let renderTimer = null;
 
 const aiId = "ai-" + Date.now();
 
 window.lastAiId = aiId;
-        
+
 appendBubble("ai", "", aiId);
 
 const aiBubble = document
@@ -583,45 +585,86 @@ ui.display.addEventListener("scroll", handleScroll, {
     passive: true
 });
 
+// Render the response smoothly in small batches.
+function renderResponse() {
+    aiBubble.innerHTML = formatAIResponse(aiReply);
+
+    if (shouldAutoScroll) {
+        ui.display.scrollTop = ui.display.scrollHeight;
+    }
+}
+
+function scheduleRender() {
+    if (renderTimer !== null) return;
+
+    renderTimer = setTimeout(() => {
+        renderTimer = null;
+        renderResponse();
+    }, 35);
+}
+
+function processSSELine(line) {
+    line = line.trim();
+
+    if (!line.startsWith("data: ")) return;
+
+    const text = line.slice(6).trim();
+
+    if (!text || text === "[DONE]") return;
+
+    try {
+        const json = JSON.parse(text);
+
+        if (typeof json.token === "string" && json.token.length > 0) {
+            aiReply += json.token;
+            scheduleRender();
+        }
+
+    } catch (err) {
+        console.error("Streaming parse error:", err);
+    }
+}
+
 try {
     while (true) {
         const { done, value } = await reader.read();
 
         if (done) break;
 
-        const chunk = decoder.decode(value, {
+        sseBuffer += decoder.decode(value, {
             stream: true
         });
 
-        const lines = chunk.split("\n");
+        const lines = sseBuffer.split("\n");
+
+        // Keep incomplete lines for the next network chunk.
+        sseBuffer = lines.pop() || "";
 
         for (const line of lines) {
-            if (!line.startsWith("data: ")) continue;
-
-            const text = line.slice(6).trim();
-
-            if (text === "[DONE]") continue;
-
-            try {
-                const json = JSON.parse(text);
-
-                if (json.token) {
-                    aiReply += json.token;
-
-                    // Display the response immediately
-                    aiBubble.innerHTML = formatAIResponse(aiReply);
-
-                    // Follow the response only if the user is near the bottom
-                    if (shouldAutoScroll) {
-                        ui.display.scrollTop = ui.display.scrollHeight;
-                    }
-                }
-            } catch (err) {
-                console.error("Streaming parse error:", err);
-            }
+            processSSELine(line);
         }
     }
+
+    // Process any remaining decoder data.
+    sseBuffer += decoder.decode();
+
+    if (sseBuffer.trim()) {
+        processSSELine(sseBuffer);
+    }
+
+} catch (err) {
+    console.error("AI streaming error:", err);
+
 } finally {
+
+    // Display the complete final response.
+    if (renderTimer !== null) {
+        clearTimeout(renderTimer);
+        renderTimer = null;
+    }
+
+    renderResponse();
+
     ui.display.removeEventListener("scroll", handleScroll);
 }
 
