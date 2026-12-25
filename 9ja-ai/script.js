@@ -556,14 +556,14 @@ response = await fetch(`${BACKEND_URL}/api/analyze-image`, {
         errorData.error || `Server status: ${response.status}`
     );
         }
-
   
 const reader = response.body.getReader();
 const decoder = new TextDecoder();
 
 let aiReply = "";
 let sseBuffer = "";
-let renderTimer = null;
+let renderPending = false;
+let animationFrame = null;
 
 const aiId = "ai-" + Date.now();
 
@@ -585,9 +585,12 @@ ui.display.addEventListener("scroll", handleScroll, {
     passive: true
 });
 
-// Render the response smoothly in small batches.
-function renderResponse() {
-    aiBubble.innerHTML = formatAIResponse(aiReply);
+function renderStream() {
+    renderPending = false;
+
+    aiBubble.innerHTML =
+        formatAIResponse(aiReply) +
+        '<span class="typing-cursor">▋</span>';
 
     if (shouldAutoScroll) {
         ui.display.scrollTop = ui.display.scrollHeight;
@@ -595,12 +598,11 @@ function renderResponse() {
 }
 
 function scheduleRender() {
-    if (renderTimer !== null) return;
+    if (renderPending) return;
 
-    renderTimer = setTimeout(() => {
-        renderTimer = null;
-        renderResponse();
-    }, 35);
+    renderPending = true;
+
+    animationFrame = requestAnimationFrame(renderStream);
 }
 
 function processSSELine(line) {
@@ -608,12 +610,12 @@ function processSSELine(line) {
 
     if (!line.startsWith("data: ")) return;
 
-    const text = line.slice(6).trim();
+    const data = line.slice(6);
 
-    if (!text || text === "[DONE]") return;
+    if (data === "[DONE]") return;
 
     try {
-        const json = JSON.parse(text);
+        const json = JSON.parse(data);
 
         if (typeof json.token === "string" && json.token.length > 0) {
             aiReply += json.token;
@@ -637,7 +639,6 @@ try {
 
         const lines = sseBuffer.split("\n");
 
-        // Keep incomplete lines for the next network chunk.
         sseBuffer = lines.pop() || "";
 
         for (const line of lines) {
@@ -645,7 +646,6 @@ try {
         }
     }
 
-    // Process any remaining decoder data.
     sseBuffer += decoder.decode();
 
     if (sseBuffer.trim()) {
@@ -657,13 +657,19 @@ try {
 
 } finally {
 
-    // Display the complete final response.
-    if (renderTimer !== null) {
-        clearTimeout(renderTimer);
-        renderTimer = null;
+    if (animationFrame !== null) {
+        cancelAnimationFrame(animationFrame);
+        animationFrame = null;
     }
 
-    renderResponse();
+    renderPending = false;
+
+    // Render the complete answer without the cursor.
+    aiBubble.innerHTML = formatAIResponse(aiReply);
+
+    if (shouldAutoScroll) {
+        ui.display.scrollTop = ui.display.scrollHeight;
+    }
 
     ui.display.removeEventListener("scroll", handleScroll);
 }
