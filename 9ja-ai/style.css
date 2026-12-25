@@ -1626,3 +1626,31 @@ line-height: 1.7 !important;
         line-height: 1.45;
     }
 }
+
+
+/* Keep the attachment (+) button anchored */
+.plus-btn {
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    align-self: flex-end;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Allow the input row to expand naturally */
+.input-row {
+    display: flex;
+    align-items: flex-end;
+    width: 100%;
+    gap: 10px;
+}
+
+/* Textarea expands without stretching other controls */
+#userInput {
+    flex: 1;
+    min-width: 0;
+    align-self: flex-end;
+}
