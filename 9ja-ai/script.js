@@ -589,8 +589,7 @@ function renderStream() {
     renderPending = false;
 
     aiBubble.innerHTML =
-        formatAIResponse(aiReply) +
-        '<span class="typing-cursor">▋</span>';
+        formatAIResponse(aiReply);
 
     if (shouldAutoScroll) {
         ui.display.scrollTop = ui.display.scrollHeight;
