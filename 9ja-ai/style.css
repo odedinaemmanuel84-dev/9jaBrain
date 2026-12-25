@@ -234,7 +234,7 @@ body {
     position: fixed;
 
     left: 50%;
-    bottom: calc(155px + env(safe-area-inset-bottom));
+    bottom: calc(115px + env(safe-area-inset-bottom));
 
     z-index: 9999;
 
