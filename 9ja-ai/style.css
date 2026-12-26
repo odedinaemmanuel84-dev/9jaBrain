@@ -1770,3 +1770,73 @@ line-height: 1.7 !important;
     margin: 0;
     padding: 0;
 }
+
+/* DOCUMENT ATTACHMENT PREVIEW */
+
+.document-preview-container {
+    display: none;
+    width: 100%;
+    padding: 8px 12px;
+    box-sizing: border-box;
+}
+
+.document-preview-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: fit-content;
+    max-width: 100%;
+    padding: 10px 12px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 14px;
+    box-sizing: border-box;
+}
+
+.document-preview-icon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.1);
+    color: #65caff;
+    font-size: 20px;
+}
+
+.document-preview-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 4px;
+}
+
+.document-preview-info strong {
+    font-size: 13px;
+    color: #fff;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 190px;
+}
+
+.document-preview-info small {
+    font-size: 11px;
+    color: #aaa;
+}
+
+#removeDocumentBtn {
+    border: none;
+    background: transparent;
+    color: #aaa;
+    font-size: 16px;
+    padding: 6px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+#removeDocumentBtn:hover {
+    color: #ff6565;
+}
