@@ -151,126 +151,198 @@ function activateTriggers() {
         };
     }
 
-// --- FINAL PRODUCTION MOBILE IMAGE EVENT STREAM ---    
-const plusButtonElement = document.querySelector('.plus-btn');    
-    
-if (plusButtonElement) {    
-    
-    plusButtonElement.onclick = (e) => {    
-    
-        e.preventDefault();    
-    
-        const nativePicker = document.createElement('input');    
-    
-        nativePicker.type = 'file';    
-    
-        nativePicker.accept = 'image/*';    
-    
-        nativePicker.onchange = (event) => {    
-    
-            const filesList = event.target.files;    
-    
-            if (!filesList || filesList.length === 0) return;    
-    
-            // ✅ REAL FILE    
-            const file = filesList[0];    
-    
-            if (!file) return;    
-    
-            console.log("REAL IMAGE:", file.name, file.size);    
-    
-            const reader = new FileReader();    
-    
-           reader.onload = (fileEvent) => {    
-    
-    const dataUrl = fileEvent.target.result;    
-    
-    if (!dataUrl) {    
-        alert("Image conversion failed");    
-        return;    
-    }    
-    
-    const targetPreview =    
-        document.getElementById('imagePreview');    
-    
-    const targetContainer =    
-        document.getElementById('imagePreviewContainer');    
-    
-    const targetWrapper =    
-        document.getElementById('expandingContainer');    
-    
-    // ✅ IMAGE COMPRESSION SYSTEM    
-    const img = new Image();    
-    
-    img.onload = () => {    
-    
-        const canvas =    
-            document.createElement("canvas");    
-    
-        const maxWidth = 1200;    
-    
-        let width = img.width;    
-        let height = img.height;    
-    
-        if (width > maxWidth) {    
-    
-            height *= maxWidth / width;    
-    
-            width = maxWidth;    
-        }    
-    
-        canvas.width = width;    
-        canvas.height = height;    
-    
-        const ctx = canvas.getContext("2d");    
-    
-        ctx.drawImage(img, 0, 0, width, height);    
-    
-        // ✅ COMPRESS IMAGE    
-        const compressedDataUrl =    
-            canvas.toDataURL("image/jpeg", 0.7);    
-    
-        // ✅ STORE CLEAN BASE64    
-        selectedImageBase64 =    
-            compressedDataUrl.split(',')[1];    
-    
-        selectedImageMime = "image/jpeg";    
-    
-        console.log(    
-            "Compressed Image Ready"    
-        );    
-    
-        if (targetPreview && targetContainer) {    
-    
-            targetPreview.src =    
-                compressedDataUrl;    
-    
-            targetContainer.style.display =    
-                "flex";    
-    
-            if (targetWrapper) {    
-                targetWrapper.style.minHeight =    
-                    "120px";    
-            }    
-        }    
-    
-        toggleButtons();    
-    };    
-    
-    img.src = dataUrl;    
-};     
-               
-            reader.onerror = (err) => {    
-                console.error("Reader Error:", err);    
-                alert("Image failed to load");    
-            };    
-    
-            reader.readAsDataURL(file);    
-        };    
-    
-        nativePicker.click();    
-    };    
-}    
+// --- CHATGPT-STYLE ATTACHMENT MENU ---
+
+const attachmentButton = document.getElementById("attachmentButton");
+const attachmentMenu = document.getElementById("attachmentMenu");
+
+const choosePhotos = document.getElementById("choosePhotos");
+const takePhoto = document.getElementById("takePhoto");
+const chooseFiles = document.getElementById("chooseFiles");
+
+const cameraUpload = document.getElementById("cameraUpload");
+const documentUpload = document.getElementById("documentUpload");
+
+// Store selected document
+let selectedDocumentFile = null;
+
+// OPEN / CLOSE ATTACHMENT MENU
+if (attachmentButton && attachmentMenu) {
+
+    attachmentButton.onclick = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+
+        attachmentMenu.classList.toggle("show");
+    };
+
+    document.addEventListener("click", (e) => {
+
+        if (
+            !attachmentMenu.contains(e.target) &&
+            !attachmentButton.contains(e.target)
+        ) {
+            attachmentMenu.classList.remove("show");
+        }
+
+    });
+}
+
+// PHOTOS
+if (choosePhotos && ui.fileInput) {
+
+    choosePhotos.onclick = () => {
+
+        attachmentMenu.classList.remove("show");
+
+        ui.fileInput.click();
+    };
+}
+
+// CAMERA
+if (takePhoto && cameraUpload) {
+
+    takePhoto.onclick = () => {
+
+        attachmentMenu.classList.remove("show");
+
+        cameraUpload.click();
+    };
+}
+
+// FILES
+if (chooseFiles && documentUpload) {
+
+    chooseFiles.onclick = () => {
+
+        attachmentMenu.classList.remove("show");
+
+        documentUpload.click();
+    };
+}
+
+// PROCESS SELECTED IMAGE
+function processImageFile(file) {
+
+    if (!file || !file.type.startsWith("image/")) {
+        alert("Please select a valid image.");
+        return;
+    }
+
+    console.log("REAL IMAGE:", file.name, file.size);
+
+    const reader = new FileReader();
+
+    reader.onload = (fileEvent) => {
+
+        const dataUrl = fileEvent.target.result;
+
+        if (!dataUrl) {
+            alert("Image conversion failed");
+            return;
+        }
+
+        const targetPreview = document.getElementById("imagePreview");
+        const targetContainer = document.getElementById("imagePreviewContainer");
+
+        const img = new Image();
+
+        img.onload = () => {
+
+            const canvas = document.createElement("canvas");
+
+            const maxWidth = 1200;
+
+            let width = img.width;
+            let height = img.height;
+
+            if (width > maxWidth) {
+                height *= maxWidth / width;
+                width = maxWidth;
+            }
+
+            canvas.width = width;
+            canvas.height = height;
+
+            const ctx = canvas.getContext("2d");
+
+            ctx.drawImage(img, 0, 0, width, height);
+
+            const compressedDataUrl =
+                canvas.toDataURL("image/jpeg", 0.7);
+
+            selectedImageBase64 =
+                compressedDataUrl.split(",")[1];
+
+            selectedImageMime = "image/jpeg";
+
+            if (targetPreview && targetContainer) {
+
+                targetPreview.src = compressedDataUrl;
+
+                targetContainer.style.display = "flex";
+            }
+
+            toggleButtons();
+
+        };
+
+        img.onerror = () => {
+            alert("Unable to process this image.");
+        };
+
+        img.src = dataUrl;
+    };
+
+    reader.onerror = () => {
+        alert("Image failed to load.");
+    };
+
+    reader.readAsDataURL(file);
+}
+
+// GALLERY IMAGE SELECTION
+if (ui.fileInput) {
+
+    ui.fileInput.onchange = (e) => {
+
+        const file = e.target.files[0];
+
+        if (file) {
+            processImageFile(file);
+        }
+    };
+}
+
+// CAMERA IMAGE SELECTION
+if (cameraUpload) {
+
+    cameraUpload.onchange = (e) => {
+
+        const file = e.target.files[0];
+
+        if (file) {
+            processImageFile(file);
+        }
+    };
+}
+
+// DOCUMENT SELECTION
+if (documentUpload) {
+
+    documentUpload.onchange = (e) => {
+
+        selectedDocumentFile = e.target.files[0] || null;
+
+        if (selectedDocumentFile) {
+            console.log(
+                "Selected document:",
+                selectedDocumentFile.name,
+                selectedDocumentFile.size
+            );
+        }
+    };
+}
         
     // REMOVE IMAGE    
     if (ui.removeImg) {    
