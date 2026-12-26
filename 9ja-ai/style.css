@@ -1628,18 +1628,6 @@ line-height: 1.7 !important;
 }
 
 
-/* Keep the attachment (+) button anchored */
-.plus-btn {
-    flex: 0 0 42px;
-    width: 42px;
-    height: 42px;
-    min-width: 42px;
-    align-self: flex-end;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
 /* Allow the input row to expand naturally */
 .input-row {
     display: flex;
