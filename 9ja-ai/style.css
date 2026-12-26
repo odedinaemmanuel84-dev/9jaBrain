@@ -1841,25 +1841,3 @@ line-height: 1.7 !important;
     color: #ff6565;
 }
 
-/* DOCUMENT DISPLAY INSIDE CHAT */
-
-.msg-document-container {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    width: fit-content;
-    max-width: 100%;
-    margin-bottom: 10px;
-    padding: 10px 13px;
-    border-radius: 12px;
-    background: rgba(255,255,255,0.09);
-    border: 1px solid rgba(255,255,255,0.12);
-    font-size: 13px;
-    overflow-wrap: anywhere;
-}
-
-.msg-document-container i {
-    color: #65caff;
-    font-size: 20px;
-    flex-shrink: 0;
-}
