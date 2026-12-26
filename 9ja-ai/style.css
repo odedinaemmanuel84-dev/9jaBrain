@@ -1627,6 +1627,17 @@ line-height: 1.7 !important;
     }
 }
 
+/* Keep the attachment (+) button anchored */
+.plus-btn {
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    align-self: flex-end;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
 
 /* Allow the input row to expand naturally */
 .input-row {
@@ -1728,4 +1739,34 @@ line-height: 1.7 !important;
 
 .input-container {
     position: relative;
+}
+
+/* FIX PLUS BUTTON HALF-CIRCLE ISSUE */
+.plus-btn {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    flex: 0 0 42px !important;
+
+    padding: 0 !important;
+    margin: 0 5px 0 0 !important;
+
+    border: 1px solid rgba(255,255,255,0.12) !important;
+    border-radius: 50% !important;
+
+    background: #222 !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    overflow: hidden;
+    flex-shrink: 0 !important;
+}
+
+.plus-btn i {
+    display: block;
+    line-height: 1;
+    margin: 0;
+    padding: 0;
 }
