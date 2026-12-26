@@ -97,137 +97,135 @@
     <i class="fas fa-arrow-down"></i>
 </button>
         
-        <footer class="rainbow-input-section">
+     
+<footer class="rainbow-input-section">
     <div class="rainbow-border-box">
+
         <div class="input-container" id="expandingContainer">
 
-<div id="imagePreviewContainer" style="display: none;">
-    <div class="preview-wrapper">
-        <img id="imagePreview" src="" alt="Preview">
-        <button id="removeImgBtn" type="button">×</button>
-    </div>
-</div>
+            <!-- IMAGE PREVIEW -->
+            <div id="imagePreviewContainer" style="display: none;">
+                <div class="preview-wrapper">
+                    <img id="imagePreview" src="" alt="Preview">
+                    <button id="removeImgBtn" type="button">×</button>
+                </div>
+            </div>
 
-</div>
+            <!-- DOCUMENT PREVIEW -->
+            <div id="documentPreviewContainer"
+                 class="document-preview-container"
+                 style="display:none;">
 
-<!-- DOCUMENT PREVIEW -->
-<div id="documentPreviewContainer" class="document-preview-container" style="display:none;">
-    <div class="document-preview-card">
-        <div class="document-preview-icon">
-            <i class="fas fa-file-lines"></i>
-        </div>
+                <div class="document-preview-card">
+                    <div class="document-preview-icon">
+                        <i class="fas fa-file-lines"></i>
+                    </div>
 
-        <div class="document-preview-info">
-            <strong id="documentPreviewName">Document</strong>
-            <small id="documentPreviewSize"></small>
-        </div>
+                    <div class="document-preview-info">
+                        <strong id="documentPreviewName">Document</strong>
+                        <small id="documentPreviewSize"></small>
+                    </div>
 
-        <button type="button" id="removeDocumentBtn" aria-label="Remove document">
-            <i class="fas fa-times"></i>
-        </button>
-    </div>
-</div>
+                    <button type="button" id="removeDocumentBtn"
+                            aria-label="Remove document">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
 
-<!-- Attachment menu -->
-<div id="attachmentMenu" class="attachment-menu">
-    
-<button type="button" class="attachment-option" id="choosePhotos">
-        <span class="attachment-icon">
-            <i class="fas fa-image"></i>
-        </span>
-        <span>
-            <strong>Photos</strong>
-            <small>Choose from gallery</small>
-        </span>
-    </button>
+            <!-- ATTACHMENT MENU -->
+            <div id="attachmentMenu" class="attachment-menu">
 
-    <button type="button" class="attachment-option" id="takePhoto">
-        <span class="attachment-icon">
-            <i class="fas fa-camera"></i>
-        </span>
-        <span>
-            <strong>Camera</strong>
-            <small>Take a picture</small>
-        </span>
-    </button>
+                <button type="button" class="attachment-option" id="choosePhotos">
+                    <span class="attachment-icon">
+                        <i class="fas fa-image"></i>
+                    </span>
+                    <span>
+                        <strong>Photos</strong>
+                        <small>Choose from gallery</small>
+                    </span>
+                </button>
 
-    <button type="button" class="attachment-option" id="chooseFiles">
-        <span class="attachment-icon">
-            <i class="fas fa-file-lines"></i>
-        </span>
-        <span>
-            <strong>Files</strong>
-            <small>Upload documents</small>
-        </span>
-    </button>
+                <button type="button" class="attachment-option" id="takePhoto">
+                    <span class="attachment-icon">
+                        <i class="fas fa-camera"></i>
+                    </span>
+                    <span>
+                        <strong>Camera</strong>
+                        <small>Take a picture</small>
+                    </span>
+                </button>
 
-</div>
+                <button type="button" class="attachment-option" id="chooseFiles">
+                    <span class="attachment-icon">
+                        <i class="fas fa-file-lines"></i>
+                    </span>
+                    <span>
+                        <strong>Files</strong>
+                        <small>Upload documents</small>
+                    </span>
+                </button>
 
-<!-- Hidden upload inputs -->
-<input type="file" id="imageUpload"
-    accept="image/*" hidden>
+            </div>
 
-<input type="file" id="cameraUpload"
-    accept="image/*"
-    capture="environment"
-    hidden>
+            <!-- HIDDEN UPLOAD INPUTS -->
+            <input type="file" id="imageUpload" accept="image/*" hidden>
 
-<input type="file" id="documentUpload"
-    accept=".pdf,.doc,.docx,.txt,.rtf,.csv,.xlsx,.xls"
-    hidden>
+            <input type="file" id="cameraUpload"
+                   accept="image/*"
+                   capture="environment"
+                   hidden>
 
-<div class="input-row">
+            <input type="file" id="documentUpload"
+                   accept=".pdf,.doc,.docx,.txt,.rtf,.csv,.xlsx,.xls"
+                   hidden>
 
-    <button type="button" id="attachmentButton"
-        class="plus-btn" title="Add attachment">
-        <i class="fas fa-plus"></i>
-    </button>
+            <!-- INPUT ROW -->
+            <div class="input-row">
 
-<textarea  
-    id="userInput"  
-    placeholder="Ask Naija AI..."  
-    autocomplete="off"  
-    autocorrect="off"  
-    autocapitalize="sentences"  
-    spellcheck="false"></textarea>
-                
-                
+                <button type="button" id="attachmentButton"
+                        class="plus-btn" title="Add attachment">
+                    <i class="fas fa-plus"></i>
+                </button>
+
+                <textarea
+                    id="userInput"
+                    placeholder="Ask Naija AI..."
+                    autocomplete="off"
+                    autocorrect="off"
+                    autocapitalize="sentences"
+                    spellcheck="false"></textarea>
+
                 <div class="button-group">
 
-<!-- Microphone -->
-    <button
-        class="mic-btn"
-        id="micBtn"
-        aria-label="Microphone">
+                    <!-- MICROPHONE -->
+                    <button class="mic-btn" id="micBtn"
+                            aria-label="Microphone">
+                        <i class="fas fa-microphone"></i>
+                    </button>
 
-        <i class="fas fa-microphone"></i>
+                    <!-- VOICE MODE -->
+                    <button class="voice-btn" id="voiceBtn"
+                            aria-label="Voice conversation">
 
-    </button>
-                    
-    <!-- Voice Mode -->
-    <button class="voice-btn" id="voiceBtn" aria-label="Voice conversation">
+                        <div class="voice-orb">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
 
-    <div class="voice-orb">
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-    </div>
+                    </button>
 
-    </button>
+                    <!-- SEND -->
+                    <button class="arrow-send-btn"
+                            id="sendBtn"
+                            style="display:none;">
+                        <i class="fas fa-arrow-up"></i>
+                    </button>
 
-    <!-- Send -->
-            <button
-                 class="arrow-send-btn"
-                  id="sendBtn"
-                  style="display:none;">
-
-                <i class="fas fa-arrow-up"></i>
-
-               </button>
-
-              </div>
+                </div>
             </div>
 
         </div>
