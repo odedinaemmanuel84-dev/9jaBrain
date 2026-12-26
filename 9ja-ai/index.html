@@ -108,10 +108,30 @@
     </div>
 </div>
 
+</div>
+
+<!-- DOCUMENT PREVIEW -->
+<div id="documentPreviewContainer" class="document-preview-container" style="display:none;">
+    <div class="document-preview-card">
+        <div class="document-preview-icon">
+            <i class="fas fa-file-lines"></i>
+        </div>
+
+        <div class="document-preview-info">
+            <strong id="documentPreviewName">Document</strong>
+            <small id="documentPreviewSize"></small>
+        </div>
+
+        <button type="button" id="removeDocumentBtn" aria-label="Remove document">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+</div>
+
 <!-- Attachment menu -->
 <div id="attachmentMenu" class="attachment-menu">
-
-    <button type="button" class="attachment-option" id="choosePhotos">
+    
+<button type="button" class="attachment-option" id="choosePhotos">
         <span class="attachment-icon">
             <i class="fas fa-image"></i>
         </span>
@@ -243,7 +263,16 @@
     
     <script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+   <!-- PDF READER -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+<!-- WORD DOCUMENT READER -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
+
+<!-- EXCEL DOCUMENT READER -->
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script> 
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="script.js" defer></script>
 </body>
 </html>
