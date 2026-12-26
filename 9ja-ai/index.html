@@ -101,18 +101,67 @@
     <div class="rainbow-border-box">
         <div class="input-container" id="expandingContainer">
 
-            <div id="imagePreviewContainer" style="display: none;">
-<div class="preview-wrapper">
-<img id="imagePreview" src="" alt="Preview">
-<button id="removeImgBtn" type="button">×</button>
-</div>
+<div id="imagePreviewContainer" style="display: none;">
+    <div class="preview-wrapper">
+        <img id="imagePreview" src="" alt="Preview">
+        <button id="removeImgBtn" type="button">×</button>
+    </div>
 </div>
 
-<div class="input-row">  
-            <label for="imageUpload" class="plus-btn" title="Upload image">  
-                <i class="fas fa-plus"></i>   
-            </label>  
-            <input type="file" id="imageUpload" accept="image/*" style="opacity: 0; position: absolute; width: 1px; height: 1px; pointer-events: none;">
+<!-- Attachment menu -->
+<div id="attachmentMenu" class="attachment-menu">
+
+    <button type="button" class="attachment-option" id="choosePhotos">
+        <span class="attachment-icon">
+            <i class="fas fa-image"></i>
+        </span>
+        <span>
+            <strong>Photos</strong>
+            <small>Choose from gallery</small>
+        </span>
+    </button>
+
+    <button type="button" class="attachment-option" id="takePhoto">
+        <span class="attachment-icon">
+            <i class="fas fa-camera"></i>
+        </span>
+        <span>
+            <strong>Camera</strong>
+            <small>Take a picture</small>
+        </span>
+    </button>
+
+    <button type="button" class="attachment-option" id="chooseFiles">
+        <span class="attachment-icon">
+            <i class="fas fa-file-lines"></i>
+        </span>
+        <span>
+            <strong>Files</strong>
+            <small>Upload documents</small>
+        </span>
+    </button>
+
+</div>
+
+<!-- Hidden upload inputs -->
+<input type="file" id="imageUpload"
+    accept="image/*" hidden>
+
+<input type="file" id="cameraUpload"
+    accept="image/*"
+    capture="environment"
+    hidden>
+
+<input type="file" id="documentUpload"
+    accept=".pdf,.doc,.docx,.txt,.rtf,.csv,.xlsx,.xls"
+    hidden>
+
+<div class="input-row">
+
+    <button type="button" id="attachmentButton"
+        class="plus-btn" title="Add attachment">
+        <i class="fas fa-plus"></i>
+    </button>
 
 <textarea  
     id="userInput"  
