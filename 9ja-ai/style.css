@@ -1,4 +1,4 @@
-/* --- NAIJA AI MASTER STYLE (CHATGPT ARRANGED VERSION) --- */
+v/* --- NAIJA AI MASTER STYLE (CHATGPT ARRANGED VERSION) --- */
 :root {
     --bg: #0d0d0d;
     --card: #1a1a1a;
@@ -1655,35 +1655,31 @@ line-height: 1.7 !important;
     align-self: flex-end;
 }
 
-
 /* ATTACHMENT MENU */
-
 .attachment-menu {
     position: absolute;
-    left: 15px;
-    bottom: 85px;
+    left: 12px;
+    bottom: calc(100% + 12px);
+
     width: 235px;
+    max-width: calc(100vw - 40px);
+
     padding: 9px;
+
     background: #202020;
     border: 1px solid rgba(255,255,255,0.12);
     border-radius: 17px;
+
     box-shadow: 0 8px 35px rgba(0,0,0,0.4);
     z-index: 2000;
 
     display: none;
     flex-direction: column;
     gap: 4px;
-
-    opacity: 0;
-    transform: translateY(8px);
-    transition: opacity 0.18s ease,
-                transform 0.18s ease;
 }
 
 .attachment-menu.show {
     display: flex;
-    opacity: 1;
-    transform: translateY(0);
 }
 
 .attachment-option {
@@ -1700,6 +1696,7 @@ line-height: 1.7 !important;
     cursor: pointer;
 }
 
+.attachment-option:hover,
 .attachment-option:active {
     background: rgba(255,255,255,0.12);
 }
@@ -1707,6 +1704,7 @@ line-height: 1.7 !important;
 .attachment-icon {
     width: 40px;
     height: 40px;
+    flex-shrink: 0;
     border-radius: 11px;
     background: rgba(255,255,255,0.09);
     display: flex;
@@ -1731,11 +1729,15 @@ line-height: 1.7 !important;
     color: #aaa;
 }
 
-/* Ensure the menu is positioned relative to the input area */
+/* ATTACHMENT MENU POSITIONING */
 .rainbow-input-section {
     position: fixed;
 }
 
 .rainbow-border-box {
+    position: relative;
+}
+
+.input-container {
     position: relative;
 }
