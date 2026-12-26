@@ -1729,15 +1729,3 @@ line-height: 1.7 !important;
     color: #aaa;
 }
 
-/* ATTACHMENT MENU POSITIONING */
-.rainbow-input-section {
-    position: fixed;
-}
-
-.rainbow-border-box {
-    position: relative;
-}
-
-.input-container {
-    position: relative;
-}
