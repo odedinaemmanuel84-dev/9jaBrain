@@ -8,6 +8,11 @@ let chatHistory = [];
 let currentlyEditingId = null;
 let selectedImageBase64 = null;
 let selectedImageMime = null;
+
+let selectedDocumentFile = null;
+let selectedDocumentText = null;
+let selectedDocumentName = null;
+
 let isRegenerating = false;
 
 const ui = {
@@ -25,7 +30,10 @@ const ui = {
     fileInput: document.getElementById('imageUpload'),
     previewContainer: document.getElementById('imagePreviewContainer'),
     previewImg: document.getElementById('imagePreview'),
-    removeImg: document.getElementById('removeImgBtn')
+    removeImg: document.getElementById('removeImgBtn'),
+documentPreview: document.getElementById('documentPreviewContainer'),
+documentName: document.getElementById('documentPreviewName'),
+documentSize: document.getElementById('documentPreviewSize')
 };
 
 ui.input.addEventListener("input", autoResize);
@@ -81,8 +89,9 @@ function toggleButtons() {
 
     const hasText = ui.input.value.trim() !== "";
     const hasImage = selectedImageBase64 !== null;
+    const hasDocument = selectedDocumentText !== null;
 
-    if (hasText || hasImage) {
+    if (hasText || hasImage || hasDocument) {
 
         ui.voiceBtn.style.display = "none";
         ui.micBtn.style.display = "none";
@@ -162,9 +171,6 @@ const chooseFiles = document.getElementById("chooseFiles");
 
 const cameraUpload = document.getElementById("cameraUpload");
 const documentUpload = document.getElementById("documentUpload");
-
-// Store selected document
-let selectedDocumentFile = null;
 
 // OPEN / CLOSE ATTACHMENT MENU
 if (attachmentButton && attachmentMenu) {
@@ -330,16 +336,75 @@ if (cameraUpload) {
 // DOCUMENT SELECTION
 if (documentUpload) {
 
-    documentUpload.onchange = (e) => {
+    documentUpload.onchange = async (e) => {
 
-        selectedDocumentFile = e.target.files[0] || null;
+        const file = e.target.files[0];
 
-        if (selectedDocumentFile) {
-            console.log(
-                "Selected document:",
-                selectedDocumentFile.name,
-                selectedDocumentFile.size
-            );
+        if (!file) return;
+
+        try {
+
+            selectedDocumentFile = file;
+
+            // Maximum file size: 15 MB
+            if (file.size > 15 * 1024 * 1024) {
+
+                alert("This document is too large. Maximum size is 15 MB.");
+
+                clearSelectedDocument();
+
+                return;
+            }
+
+            if (ui.documentPreview) {
+
+                ui.documentPreview.style.display = "flex";
+            }
+
+            if (ui.documentName) {
+
+                ui.documentName.textContent = file.name;
+            }
+
+            if (ui.documentSize) {
+
+                ui.documentSize.textContent =
+                    (file.size / 1024).toFixed(1) + " KB";
+            }
+
+            if (attachmentMenu) {
+                attachmentMenu.classList.remove("show");
+            }
+
+            toggleButtons();
+
+            // Extract document contents
+            selectedDocumentText = await extractDocumentText(file);
+
+            if (!selectedDocumentText.trim()) {
+
+                alert("I couldn't find readable text inside this document.");
+
+                clearSelectedDocument();
+
+                return;
+            }
+
+            // Limit extracted text to avoid extremely large requests
+            selectedDocumentText = selectedDocumentText.substring(0, 30000);
+
+            console.log("Document successfully processed:", file.name);
+
+            toggleButtons();
+
+        } catch (error) {
+
+            console.error("Document processing error:", error);
+
+            alert("Unable to read this document. Please try another file.");
+
+            clearSelectedDocument();
+
         }
     };
 }
@@ -375,6 +440,159 @@ if (documentUpload) {
     }    
 }  
 
+// --- DOCUMENT TEXT EXTRACTION ---
+
+async function extractDocumentText(file) {
+
+    const extension = file.name.split(".").pop().toLowerCase();
+
+    // TEXT FILE
+    if (extension === "txt" || extension === "csv") {
+
+        return await file.text();
+    }
+
+    // PDF FILE
+    if (extension === "pdf") {
+
+        if (!window.pdfjsLib) {
+            throw new Error("PDF reader library is missing.");
+        }
+
+        pdfjsLib.GlobalWorkerOptions.workerSrc =
+            "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+        const buffer = await file.arrayBuffer();
+
+        const pdf = await pdfjsLib.getDocument({
+            data: new Uint8Array(buffer)
+        }).promise;
+
+        let fullText = "";
+
+        for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
+
+            const page = await pdf.getPage(pageNumber);
+
+            const content = await page.getTextContent();
+
+            const pageText = content.items
+                .map(item => item.str)
+                .join(" ");
+
+            fullText += `\n\nPage ${pageNumber}\n${pageText}`;
+
+            if (fullText.length >= 30000) break;
+        }
+
+        return fullText;
+    }
+
+    // WORD DOCUMENT
+    if (extension === "docx") {
+
+        if (!window.mammoth) {
+            throw new Error("Word reader library is missing.");
+        }
+
+        const buffer = await file.arrayBuffer();
+
+        const result = await mammoth.extractRawText({
+            arrayBuffer: buffer
+        });
+
+        return result.value;
+    }
+
+    // EXCEL DOCUMENT
+    if (
+        extension === "xlsx" ||
+        extension === "xls"
+    ) {
+
+        if (!window.XLSX) {
+            throw new Error("Excel reader library is missing.");
+        }
+
+        const buffer = await file.arrayBuffer();
+
+        const workbook = XLSX.read(buffer, {
+            type: "array"
+        });
+
+        let fullText = "";
+
+        workbook.SheetNames.forEach(sheetName => {
+
+            const sheet = workbook.Sheets[sheetName];
+
+            const content = XLSX.utils.sheet_to_csv(sheet);
+
+            fullText += `\n\nSheet: ${sheetName}\n${content}`;
+
+        });
+
+        return fullText;
+    }
+
+    // RTF DOCUMENT
+    if (extension === "rtf") {
+
+        const content = await file.text();
+
+        return content
+            .replace(/\\par[d]?/g, "\n")
+            .replace(/\\'[0-9a-fA-F]{2}/g, "")
+            .replace(/\\[a-zA-Z]+-?\d* ?/g, "")
+            .replace(/[{}]/g, "")
+            .trim();
+    }
+
+    throw new Error("Unsupported document format.");
+}
+
+
+// REMOVE SELECTED DOCUMENT
+function clearSelectedDocument() {
+
+    selectedDocumentFile = null;
+    selectedDocumentText = null;
+    selectedDocumentName = null;
+
+    const documentUpload = document.getElementById("documentUpload");
+
+    if (documentUpload) {
+        documentUpload.value = "";
+    }
+
+    if (ui.documentPreview) {
+        ui.documentPreview.style.display = "none";
+    }
+
+    if (ui.documentName) {
+        ui.documentName.textContent = "";
+    }
+
+    if (ui.documentSize) {
+        ui.documentSize.textContent = "";
+    }
+
+    toggleButtons();
+}
+
+
+// DOCUMENT REMOVE BUTTON
+const removeDocumentBtn = document.getElementById("removeDocumentBtn");
+
+if (removeDocumentBtn) {
+
+    removeDocumentBtn.onclick = () => {
+
+        clearSelectedDocument();
+
+    };
+}
+
 // --- 3. SUGGESTION LOGIC ---
 function useSuggestion(text) {
 
@@ -406,9 +624,13 @@ async function sendMessage() {
 
     const text = ui.input.value.trim();
 
-    if (!text && !selectedImageBase64) return;
-
-    if (ui.welcome) {
+if (
+    !text &&
+    !selectedImageBase64 &&
+    !selectedDocumentText
+) return;
+    
+if (ui.welcome) {
         ui.welcome.style.display = 'none';
     }
 
@@ -420,6 +642,15 @@ async function sendMessage() {
         if (userWrapper) {
 
             let newContent = "";
+
+const documentHTML = selectedDocumentText
+    ? `
+        <div class="msg-document-container">
+            <i class="fas fa-file-lines"></i>
+            <span>${escapeHtml(selectedDocumentName || "Document")}</span>
+        </div>
+    `
+    : "";
 
             if (selectedImageBase64) {
 
@@ -487,23 +718,52 @@ async function sendMessage() {
 
         let displayHTML = "";
 
+const documentHTML = selectedDocumentText
+    ? `
+        <div class="msg-document-container">
+            <i class="fas fa-file-lines"></i>
+            <span>${escapeHtml(selectedDocumentName || "Document")}</span>
+        </div>
+    `
+    : "";
+
         if (selectedImageBase64) {
 
-            displayHTML = `
-                <div class="msg-image-container">
-                    <img src="data:${selectedImageMime};base64,${selectedImageBase64}" style="max-width:200px; border-radius:8px;">
-                </div>
-                <div class="msg-text">${escapeHtml(text)}</div>
-            `;
+    displayHTML = `
+        <div class="msg-image-container">
+            <img src="data:${selectedImageMime};base64,${selectedImageBase64}"
+                style="max-width:200px; border-radius:8px;">
+        </div>
 
-        } else {
+        ${documentHTML}
 
-            displayHTML = `<div class="msg-text">${escapeHtml(text)}</div>`;
-        }
+        <div class="msg-text">${escapeHtml(text)}</div>
+    `;
+
+} else {
+
+    displayHTML = `
+        ${documentHTML}
+        <div class="msg-text">${escapeHtml(text)}</div>
+    `;
+}
 
         appendBubble('user', displayHTML, msgId);
 
-        let messageParts = [{ text: text }];
+       let messageParts = [{
+    text: text || "Please analyze my attachment."
+}];
+
+if (selectedDocumentText) {
+
+    messageParts.push({
+        text:
+            "\n\nAttached document: " +
+            selectedDocumentName +
+            "\n\n" +
+            selectedDocumentText
+    });
+}
 
         if (selectedImageBase64) {
 
@@ -531,7 +791,10 @@ async function sendMessage() {
     const sendingImage = selectedImageBase64;
     const sendingMime = selectedImageMime;
     
-    // RESET UI
+    const sendingDocumentText = selectedDocumentText;
+const sendingDocumentName = selectedDocumentName;
+    
+// RESET UI
     ui.input.value = "";
 
     ui.input.style.height = "24px";
@@ -540,6 +803,8 @@ async function sendMessage() {
     selectedImageBase64 = null;
     selectedImageMime = null;
 
+    clearSelectedDocument();
+    
     if (ui.fileInput) {
         ui.fileInput.value = "";
     }
